@@ -1,8 +1,8 @@
 {
-  "total_tests": 12,
-  "passed_tests": 12,
-  "failed_tests": 0,
-  "success_rate": 100.0,
+  "total_tests": 19,
+  "passed_tests": 18,
+  "failed_tests": 1,
+  "success_rate": 94.73684210526315,
   "test_results": [
     {
       "test_name": "Root API",
@@ -349,7 +349,7 @@
       "actual_status": 200,
       "success": true,
       "response_data": {
-        "id": "f362882d-cb02-42b7-80e2-e8aaefc9b065",
+        "id": "10533643-6c12-4ec9-b446-5d9de8420445",
         "name": "Test User",
         "email": "test@example.com",
         "phone": "+63 123 456 7890",
@@ -358,7 +358,7 @@
         "party_size": 4,
         "special_requests": "Window seat please",
         "status": "pending",
-        "created_at": "2026-03-26T15:05:13.339363+00:00"
+        "created_at": "2026-03-26T15:21:02.278042+00:00"
       },
       "error": null
     },
@@ -381,6 +381,30 @@
           "special_requests": "Window seat please",
           "status": "pending",
           "created_at": "2026-03-26T15:05:13.339363+00:00"
+        },
+        {
+          "id": "2e0d0f6e-2fa8-439d-bbfc-169ff068ce74",
+          "name": "Caleb Ndianaefo",
+          "email": "cndianaefo@gmail.com",
+          "phone": "+2348167270194",
+          "date": "2026-04-01",
+          "time": "6:00 PM",
+          "party_size": 6,
+          "special_requests": "",
+          "status": "pending",
+          "created_at": "2026-03-26T15:14:43.891215+00:00"
+        },
+        {
+          "id": "10533643-6c12-4ec9-b446-5d9de8420445",
+          "name": "Test User",
+          "email": "test@example.com",
+          "phone": "+63 123 456 7890",
+          "date": "2026-03-27",
+          "time": "7:00 PM",
+          "party_size": 4,
+          "special_requests": "Window seat please",
+          "status": "pending",
+          "created_at": "2026-03-26T15:21:02.278042+00:00"
         }
       ],
       "error": null
@@ -393,7 +417,7 @@
       "actual_status": 200,
       "success": true,
       "response_data": {
-        "id": "d65e8ef3-8f6d-4070-89b2-4679441644e3",
+        "id": "de2fb7ce-096d-49cf-a15e-dbaee1fae568",
         "name": "Test Customer",
         "email": "customer@example.com",
         "phone": "+63 987 654 3210",
@@ -414,7 +438,9 @@
         "special_instructions": "Extra sauce please",
         "total": 980.0,
         "status": "pending",
-        "created_at": "2026-03-26T15:05:13.609563+00:00"
+        "payment_status": "unpaid",
+        "payment_session_id": null,
+        "created_at": "2026-03-26T15:21:02.545111+00:00"
       },
       "error": null
     },
@@ -448,7 +474,98 @@
           "special_instructions": "Extra sauce please",
           "total": 980.0,
           "status": "pending",
+          "payment_status": "unpaid",
+          "payment_session_id": null,
           "created_at": "2026-03-26T15:05:13.609563+00:00"
+        },
+        {
+          "id": "2cae5d75-c3a8-43bf-a4b0-f6d5e69e3f00",
+          "name": "Caleb Ndianaefo",
+          "email": "cndianaefo@gmail.com",
+          "phone": "08167270194",
+          "address": "Tech Layout Ikot Effanga Mkpa Calabar",
+          "items": [
+            {
+              "name": "Salmon Sashimi",
+              "price": 450.0,
+              "quantity": 1
+            }
+          ],
+          "order_type": "delivery",
+          "special_instructions": "",
+          "total": 450.0,
+          "status": "pending",
+          "payment_status": "unpaid",
+          "payment_session_id": null,
+          "created_at": "2026-03-26T15:06:29.422268+00:00"
+        },
+        {
+          "id": "2a32f01b-2cd7-46f7-93d1-ad609a62ce0b",
+          "name": "Caleb Ndianaefo",
+          "email": "cndianaefo@gmail.com",
+          "phone": "08167270194",
+          "address": "Tech Layout Ikot Effanga Mkpa Calabar",
+          "items": [
+            {
+              "name": "Pork Katsudon",
+              "price": 380.0,
+              "quantity": 1
+            }
+          ],
+          "order_type": "delivery",
+          "special_instructions": "",
+          "total": 380.0,
+          "status": "pending",
+          "payment_status": "unpaid",
+          "payment_session_id": null,
+          "created_at": "2026-03-26T15:13:32.110924+00:00"
+        },
+        {
+          "id": "d2073e41-e3a9-466a-82c3-4da27c77a0fc",
+          "name": "Caleb Ndianaefo",
+          "email": "cndianaefo@gmail.com",
+          "phone": "08167270194",
+          "address": "Tech Layout Ikot Effanga Mkpa Calabar",
+          "items": [
+            {
+              "name": "Pork Katsudon",
+              "price": 380.0,
+              "quantity": 6
+            }
+          ],
+          "order_type": "delivery",
+          "special_instructions": "",
+          "total": 2280.0,
+          "status": "pending",
+          "payment_status": "unpaid",
+          "payment_session_id": null,
+          "created_at": "2026-03-26T15:15:19.744395+00:00"
+        },
+        {
+          "id": "de2fb7ce-096d-49cf-a15e-dbaee1fae568",
+          "name": "Test Customer",
+          "email": "customer@example.com",
+          "phone": "+63 987 654 3210",
+          "address": "123 Test Street, Manila",
+          "items": [
+            {
+              "name": "Gyoza",
+              "price": 280.0,
+              "quantity": 2
+            },
+            {
+              "name": "Nagasaki Ramen",
+              "price": 420.0,
+              "quantity": 1
+            }
+          ],
+          "order_type": "delivery",
+          "special_instructions": "Extra sauce please",
+          "total": 980.0,
+          "status": "pending",
+          "payment_status": "unpaid",
+          "payment_session_id": null,
+          "created_at": "2026-03-26T15:21:02.545111+00:00"
         }
       ],
       "error": null
@@ -461,13 +578,251 @@
       "actual_status": 200,
       "success": true,
       "response_data": {
-        "id": "446adf1d-f47c-496f-aea4-c62947fa139a",
+        "id": "3c6d5f33-c365-458d-ab19-936ad05aa579",
         "name": "Test Contact",
         "email": "contact@example.com",
         "message": "This is a test contact message",
-        "created_at": "2026-03-26T15:05:13.899586+00:00"
+        "created_at": "2026-03-26T15:21:02.767566+00:00"
       },
       "error": null
+    },
+    {
+      "test_name": "Admin Login (Invalid)",
+      "endpoint": "admin/login",
+      "method": "POST",
+      "expected_status": 401,
+      "actual_status": 401,
+      "success": true,
+      "response_data": {
+        "detail": "Invalid password"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Admin Login (Valid)",
+      "endpoint": "admin/login",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "success": true,
+        "message": "Login successful"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Admin Stats",
+      "endpoint": "admin/stats",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "reservations": {
+          "total": 3,
+          "pending": 3,
+          "confirmed": 0
+        },
+        "orders": {
+          "total": 5,
+          "pending": 5,
+          "paid": 0,
+          "revenue": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "test_name": "Admin Get Reservations",
+      "endpoint": "admin/reservations",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "reservations": [
+          {
+            "id": "10533643-6c12-4ec9-b446-5d9de8420445",
+            "name": "Test User",
+            "email": "test@example.com",
+            "phone": "+63 123 456 7890",
+            "date": "2026-03-27",
+            "time": "7:00 PM",
+            "party_size": 4,
+            "special_requests": "Window seat please",
+            "status": "pending",
+            "created_at": "2026-03-26T15:21:02.278042+00:00"
+          },
+          {
+            "id": "2e0d0f6e-2fa8-439d-bbfc-169ff068ce74",
+            "name": "Caleb Ndianaefo",
+            "email": "cndianaefo@gmail.com",
+            "phone": "+2348167270194",
+            "date": "2026-04-01",
+            "time": "6:00 PM",
+            "party_size": 6,
+            "special_requests": "",
+            "status": "pending",
+            "created_at": "2026-03-26T15:14:43.891215+00:00"
+          },
+          {
+            "id": "f362882d-cb02-42b7-80e2-e8aaefc9b065",
+            "name": "Test User",
+            "email": "test@example.com",
+            "phone": "+63 123 456 7890",
+            "date": "2026-03-27",
+            "time": "7:00 PM",
+            "party_size": 4,
+            "special_requests": "Window seat please",
+            "status": "pending",
+            "created_at": "2026-03-26T15:05:13.339363+00:00"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Admin Get Orders",
+      "endpoint": "admin/orders",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "orders": [
+          {
+            "id": "de2fb7ce-096d-49cf-a15e-dbaee1fae568",
+            "name": "Test Customer",
+            "email": "customer@example.com",
+            "phone": "+63 987 654 3210",
+            "address": "123 Test Street, Manila",
+            "items": [
+              {
+                "name": "Gyoza",
+                "price": 280.0,
+                "quantity": 2
+              },
+              {
+                "name": "Nagasaki Ramen",
+                "price": 420.0,
+                "quantity": 1
+              }
+            ],
+            "order_type": "delivery",
+            "special_instructions": "Extra sauce please",
+            "total": 980.0,
+            "status": "pending",
+            "payment_status": "unpaid",
+            "payment_session_id": null,
+            "created_at": "2026-03-26T15:21:02.545111+00:00"
+          },
+          {
+            "id": "d2073e41-e3a9-466a-82c3-4da27c77a0fc",
+            "name": "Caleb Ndianaefo",
+            "email": "cndianaefo@gmail.com",
+            "phone": "08167270194",
+            "address": "Tech Layout Ikot Effanga Mkpa Calabar",
+            "items": [
+              {
+                "name": "Pork Katsudon",
+                "price": 380.0,
+                "quantity": 6
+              }
+            ],
+            "order_type": "delivery",
+            "special_instructions": "",
+            "total": 2280.0,
+            "status": "pending",
+            "created_at": "2026-03-26T15:15:19.744395+00:00"
+          },
+          {
+            "id": "2a32f01b-2cd7-46f7-93d1-ad609a62ce0b",
+            "name": "Caleb Ndianaefo",
+            "email": "cndianaefo@gmail.com",
+            "phone": "08167270194",
+            "address": "Tech Layout Ikot Effanga Mkpa Calabar",
+            "items": [
+              {
+                "name": "Pork Katsudon",
+                "price": 380.0,
+                "quantity": 1
+              }
+            ],
+            "order_type": "delivery",
+            "special_instructions": "",
+            "total": 380.0,
+            "status": "pending",
+            "created_at": "2026-03-26T15:13:32.110924+00:00"
+          },
+          {
+            "id": "2cae5d75-c3a8-43bf-a4b0-f6d5e69e3f00",
+            "name": "Caleb Ndianaefo",
+            "email": "cndianaefo@gmail.com",
+            "phone": "08167270194",
+            "address": "Tech Layout Ikot Effanga Mkpa Calabar",
+            "items": [
+              {
+                "name": "Salmon Sashimi",
+                "price": 450.0,
+                "quantity": 1
+              }
+            ],
+            "order_type": "delivery",
+            "special_instructions": "",
+            "total": 450.0,
+            "status": "pending",
+            "created_at": "2026-03-26T15:06:29.422268+00:00"
+          },
+          {
+            "id": "d65e8ef3-8f6d-4070-89b2-4679441644e3",
+            "name": "Test Customer",
+            "email": "customer@example.com",
+            "phone": "+63 987 654 3210",
+            "address": "123 Test Street, Manila",
+            "items": [
+              {
+                "name": "Gyoza",
+                "price": 280.0,
+                "quantity": 2
+              },
+              {
+                "name": "Nagasaki Ramen",
+                "price": 420.0,
+                "quantity": 1
+              }
+            ],
+            "order_type": "delivery",
+            "special_instructions": "Extra sauce please",
+            "total": 980.0,
+            "status": "pending",
+            "created_at": "2026-03-26T15:05:13.609563+00:00"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Checkout Create Session (No Order)",
+      "endpoint": "checkout/create-session",
+      "method": "POST",
+      "expected_status": 404,
+      "actual_status": 404,
+      "success": true,
+      "response_data": {
+        "detail": "Order not found"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Checkout Status (Invalid Session)",
+      "endpoint": "checkout/status/invalid-session-id",
+      "method": "GET",
+      "expected_status": 400,
+      "actual_status": 500,
+      "success": false,
+      "response_data": null,
+      "error": "Internal Server Error"
     }
   ]
 }

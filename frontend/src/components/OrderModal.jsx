@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Minus, Plus, ShoppingBag, CheckCircle } from 'lucide-react';
+import { X, Minus, Plus, ShoppingBag, CheckCircle, CreditCard, Loader2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
@@ -13,7 +13,7 @@ import { toast } from 'sonner';
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
-  const [step, setStep] = useState('cart'); // 'cart', 'checkout', 'success'
+  const [step, setStep] = useState('cart'); // 'cart', 'checkout', 'payment', 'success'
   const [orderType, setOrderType] = useState('delivery');
   const [formData, setFormData] = useState({
     name: '',
@@ -23,6 +23,8 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
     special_instructions: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [orderId, setOrderId] = useState(null);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
@@ -48,16 +50,45 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
           quantity: item.quantity,
         })),
       };
-      await axios.post(`${API}/orders`, payload);
-      setStep('success');
-      toast.success('Order placed successfully!');
-      clearCart();
+      const response = await axios.post(`${API}/orders`, payload);
+      setOrderId(response.data.id);
+      setStep('payment');
+      toast.success('Order created! Choose payment method.');
     } catch (error) {
       console.error('Error placing order:', error);
       toast.error('Failed to place order. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handlePayOnline = async () => {
+    if (!orderId) return;
+    setIsProcessingPayment(true);
+
+    try {
+      const originUrl = window.location.origin;
+      const response = await axios.post(`${API}/checkout/create-session`, {
+        order_id: orderId,
+        origin_url: originUrl
+      });
+      
+      if (response.data.url) {
+        clearCart();
+        window.location.href = response.data.url;
+      }
+    } catch (error) {
+      console.error('Error creating checkout session:', error);
+      toast.error('Failed to initiate payment. Please try again.');
+    } finally {
+      setIsProcessingPayment(false);
+    }
+  };
+
+  const handlePayOnDelivery = () => {
+    setStep('success');
+    toast.success('Order confirmed! Pay on delivery/pickup.');
+    clearCart();
   };
 
   const resetAndClose = () => {
@@ -305,12 +336,68 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
               </form>
             )}
 
+            {/* Payment Selection View */}
+            {step === 'payment' && (
+              <div className="text-center py-6" data-testid="payment-selection">
+                <CreditCard className="w-16 h-16 text-[#E63946] mx-auto mb-4" />
+                <h3 className="font-heading text-2xl font-medium text-[#0F0F0F] mb-2">
+                  Choose Payment Method
+                </h3>
+                <p className="text-[#666666] mb-6">
+                  How would you like to pay for your order?
+                </p>
+
+                <div className="space-y-3">
+                  <Button
+                    onClick={handlePayOnline}
+                    disabled={isProcessingPayment}
+                    data-testid="pay-online-btn"
+                    className="w-full bg-[#E63946] hover:bg-[#D62828] text-white py-6"
+                  >
+                    {isProcessingPayment ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      <>
+                        <CreditCard className="w-4 h-4 mr-2" />
+                        Pay Online (Card)
+                      </>
+                    )}
+                  </Button>
+
+                  <Button
+                    onClick={handlePayOnDelivery}
+                    disabled={isProcessingPayment}
+                    variant="outline"
+                    data-testid="pay-on-delivery-btn"
+                    className="w-full border-[#E5E5E5] text-[#0F0F0F] py-6"
+                  >
+                    Pay on {orderType === 'delivery' ? 'Delivery' : 'Pickup'} (Cash)
+                  </Button>
+
+                  <Button
+                    onClick={() => setStep('checkout')}
+                    variant="ghost"
+                    className="w-full text-[#666666]"
+                  >
+                    ← Back to Details
+                  </Button>
+                </div>
+
+                <p className="text-xs text-[#666666] mt-6">
+                  Secure payment powered by Stripe
+                </p>
+              </div>
+            )}
+
             {/* Success View */}
             {step === 'success' && (
               <div className="text-center py-8" data-testid="order-success">
                 <CheckCircle className="w-20 h-20 text-green-500 mx-auto mb-4" />
                 <h3 className="font-heading text-2xl font-medium text-[#0F0F0F] mb-2">
-                  Order Placed!
+                  Order Confirmed!
                 </h3>
                 <p className="text-[#666666] mb-6">
                   Thank you for your order. We'll prepare it right away. You'll receive a confirmation email shortly.

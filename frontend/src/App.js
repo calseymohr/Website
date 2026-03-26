@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import "@/App.css";
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
@@ -12,9 +13,13 @@ import CTASection from './components/CTASection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import OrderModal from './components/OrderModal';
+import WhatsAppButton from './components/WhatsAppButton';
+import AdminDashboard from './components/AdminDashboard';
+import { PaymentSuccess, PaymentCancelled } from './components/PaymentPages';
 import { Toaster } from './components/ui/sonner';
 
-function App() {
+// Home page component
+const HomePage = () => {
   const [cart, setCart] = useState([]);
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
 
@@ -55,9 +60,7 @@ function App() {
   }, []);
 
   return (
-    <div className="App min-h-screen bg-[#F9F9F8]">
-      <Toaster position="top-right" richColors />
-      
+    <div className="min-h-screen bg-[#F9F9F8]">
       <Header 
         cartCount={cartCount} 
         onCartClick={openOrderModal} 
@@ -76,6 +79,7 @@ function App() {
       </main>
       
       <Footer />
+      <WhatsAppButton />
       
       <OrderModal
         isOpen={isOrderModalOpen}
@@ -84,6 +88,22 @@ function App() {
         updateCart={updateCart}
         clearCart={clearCart}
       />
+    </div>
+  );
+};
+
+function App() {
+  return (
+    <div className="App">
+      <Toaster position="top-right" richColors />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/payment-success" element={<PaymentSuccess />} />
+          <Route path="/payment-cancelled" element={<PaymentCancelled />} />
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
