@@ -504,6 +504,18 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
                   <div className="border-t border-[#E5E5E5] pt-4 space-y-3">
                     {selectedPaymentMethod === 'gcash' && (
                       <>
+                        <div className="flex justify-center mb-4">
+                          <div className="bg-white p-3 border border-[#E5E5E5]">
+                            <img 
+                              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=GCash%3A%0ANumber%3A%2009541577355%0AName%3A%20UMIMATSU%20RESTAURANT" 
+                              alt="GCash QR Code"
+                              className="w-36 h-36"
+                              data-testid="gcash-qr"
+                            />
+                          </div>
+                        </div>
+                        <p className="text-xs text-center text-[#666666] mb-3">Scan QR code to pay via GCash</p>
+                        <div className="text-xs text-[#666666] mb-2 text-center">— or send manually —</div>
                         <div className="flex justify-between text-sm">
                           <span className="text-[#666666]">GCash Number:</span>
                           <span className="font-medium text-[#0F0F0F]">0954 157 7355</span>
@@ -516,6 +528,18 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
                     )}
                     {selectedPaymentMethod === 'maya' && (
                       <>
+                        <div className="flex justify-center mb-4">
+                          <div className="bg-white p-3 border border-[#E5E5E5]">
+                            <img 
+                              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Maya%3A%0ANumber%3A%2009541577355%0AName%3A%20UMIMATSU%20RESTAURANT" 
+                              alt="Maya QR Code"
+                              className="w-36 h-36"
+                              data-testid="maya-qr"
+                            />
+                          </div>
+                        </div>
+                        <p className="text-xs text-center text-[#666666] mb-3">Scan QR code to pay via Maya</p>
+                        <div className="text-xs text-[#666666] mb-2 text-center">— or send manually —</div>
                         <div className="flex justify-between text-sm">
                           <span className="text-[#666666]">Maya Number:</span>
                           <span className="font-medium text-[#0F0F0F]">0954 157 7355</span>
@@ -528,6 +552,18 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
                     )}
                     {selectedPaymentMethod === 'instapay' && (
                       <>
+                        <div className="flex justify-center mb-4">
+                          <div className="bg-white p-3 border border-[#E5E5E5]">
+                            <img 
+                              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=InstaPay%3A%0ABank%3A%20BDO%0AAccount%3A%200012345678900%0AName%3A%20UMIMATSU%20RESTAURANT" 
+                              alt="InstaPay QR Code"
+                              className="w-36 h-36"
+                              data-testid="instapay-qr"
+                            />
+                          </div>
+                        </div>
+                        <p className="text-xs text-center text-[#666666] mb-3">Scan QR code to pay via InstaPay</p>
+                        <div className="text-xs text-[#666666] mb-2 text-center">— or transfer manually —</div>
                         <div className="flex justify-between text-sm">
                           <span className="text-[#666666]">Bank:</span>
                           <span className="font-medium text-[#0F0F0F]">BDO</span>
