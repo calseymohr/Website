@@ -1,52 +1,89 @@
-import { useEffect } from "react";
+import React, { useState, useCallback } from 'react';
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import Header from './components/Header';
+import HeroSection from './components/HeroSection';
+import AboutSection from './components/AboutSection';
+import MenuSection from './components/MenuSection';
+import ReviewsSection from './components/ReviewsSection';
+import ServicesSection from './components/ServicesSection';
+import GallerySection from './components/GallerySection';
+import ReservationSection from './components/ReservationSection';
+import CTASection from './components/CTASection';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
+import OrderModal from './components/OrderModal';
+import { Toaster } from './components/ui/sonner';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+function App() {
+  const [cart, setCart] = useState([]);
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+  const addToCart = useCallback((item) => {
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((i) => i.id === item.id);
+      if (existingItem) {
+        return prevCart.map((i) =>
+          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
+        );
+      }
+      return [...prevCart, { ...item, quantity: 1 }];
+    });
+  }, []);
 
-  useEffect(() => {
-    helloWorldApi();
+  const updateCart = useCallback((itemId, delta) => {
+    setCart((prevCart) => {
+      return prevCart
+        .map((item) => {
+          if (item.id === itemId) {
+            const newQuantity = item.quantity + delta;
+            return newQuantity > 0 ? { ...item, quantity: newQuantity } : null;
+          }
+          return item;
+        })
+        .filter(Boolean);
+    });
+  }, []);
+
+  const clearCart = useCallback(() => {
+    setCart([]);
+  }, []);
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const openOrderModal = useCallback(() => {
+    setIsOrderModalOpen(true);
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="App min-h-screen bg-[#F9F9F8]">
+      <Toaster position="top-right" richColors />
+      
+      <Header 
+        cartCount={cartCount} 
+        onCartClick={openOrderModal} 
+      />
+      
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <MenuSection onAddToCart={addToCart} />
+        <ReviewsSection />
+        <ServicesSection />
+        <GallerySection />
+        <ReservationSection />
+        <CTASection onOrderClick={openOrderModal} />
+        <ContactSection />
+      </main>
+      
+      <Footer />
+      
+      <OrderModal
+        isOpen={isOrderModalOpen}
+        onClose={() => setIsOrderModalOpen(false)}
+        cart={cart}
+        updateCart={updateCart}
+        clearCart={clearCart}
+      />
     </div>
   );
 }

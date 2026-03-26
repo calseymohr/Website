@@ -1,0 +1,473 @@
+{
+  "total_tests": 12,
+  "passed_tests": 12,
+  "failed_tests": 0,
+  "success_rate": 100.0,
+  "test_results": [
+    {
+      "test_name": "Root API",
+      "endpoint": "",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "Welcome to Umimatsu Japanese Restaurant API"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Full Menu",
+      "endpoint": "menu",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "items": [
+          {
+            "id": "1",
+            "name": "Gyoza",
+            "description": "Pan-fried pork dumplings with crispy bottoms",
+            "price": 280,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/2451081/pexels-photo-2451081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "2",
+            "name": "Nagasaki Ramen",
+            "description": "Rich tonkotsu broth with chashu pork and soft-boiled egg",
+            "price": 420,
+            "category": "Ramen",
+            "image": "https://images.pexels.com/photos/36156698/pexels-photo-36156698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "3",
+            "name": "Pork Katsudon",
+            "description": "Breaded pork cutlet over rice with egg and onion",
+            "price": 380,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/5774002/pexels-photo-5774002.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "4",
+            "name": "Ebi Tempura",
+            "description": "Crispy battered shrimp with tentsuyu dipping sauce",
+            "price": 450,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/3345727/pexels-photo-3345727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "5",
+            "name": "Rainbow Roll",
+            "description": "California roll topped with assorted sashimi",
+            "price": 520,
+            "category": "Sushi",
+            "image": "https://images.pexels.com/photos/6531075/pexels-photo-6531075.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "6",
+            "name": "Salmon Belly Bowl",
+            "description": "Fresh salmon belly sashimi over seasoned rice",
+            "price": 480,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/36481289/pexels-photo-36481289.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "7",
+            "name": "Donkatsu Curry Rice",
+            "description": "Japanese curry with breaded pork cutlet",
+            "price": 390,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/5305438/pexels-photo-5305438.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "8",
+            "name": "Miso Ramen",
+            "description": "Savory miso broth with corn, butter and chashu",
+            "price": 400,
+            "category": "Ramen",
+            "image": "https://images.pexels.com/photos/36156698/pexels-photo-36156698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "9",
+            "name": "Salmon Sashimi",
+            "description": "Premium fresh salmon slices",
+            "price": 450,
+            "category": "Sushi",
+            "image": "https://images.pexels.com/photos/6531075/pexels-photo-6531075.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "10",
+            "name": "Takoyaki",
+            "description": "Crispy octopus balls with bonito flakes",
+            "price": 260,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/2451081/pexels-photo-2451081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          }
+        ],
+        "categories": [
+          "All",
+          "Ramen",
+          "Sushi",
+          "Mains",
+          "Sides"
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Menu - All",
+      "endpoint": "menu/All",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "items": [
+          {
+            "id": "1",
+            "name": "Gyoza",
+            "description": "Pan-fried pork dumplings with crispy bottoms",
+            "price": 280,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/2451081/pexels-photo-2451081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "2",
+            "name": "Nagasaki Ramen",
+            "description": "Rich tonkotsu broth with chashu pork and soft-boiled egg",
+            "price": 420,
+            "category": "Ramen",
+            "image": "https://images.pexels.com/photos/36156698/pexels-photo-36156698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "3",
+            "name": "Pork Katsudon",
+            "description": "Breaded pork cutlet over rice with egg and onion",
+            "price": 380,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/5774002/pexels-photo-5774002.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "4",
+            "name": "Ebi Tempura",
+            "description": "Crispy battered shrimp with tentsuyu dipping sauce",
+            "price": 450,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/3345727/pexels-photo-3345727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "5",
+            "name": "Rainbow Roll",
+            "description": "California roll topped with assorted sashimi",
+            "price": 520,
+            "category": "Sushi",
+            "image": "https://images.pexels.com/photos/6531075/pexels-photo-6531075.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "6",
+            "name": "Salmon Belly Bowl",
+            "description": "Fresh salmon belly sashimi over seasoned rice",
+            "price": 480,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/36481289/pexels-photo-36481289.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "7",
+            "name": "Donkatsu Curry Rice",
+            "description": "Japanese curry with breaded pork cutlet",
+            "price": 390,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/5305438/pexels-photo-5305438.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "8",
+            "name": "Miso Ramen",
+            "description": "Savory miso broth with corn, butter and chashu",
+            "price": 400,
+            "category": "Ramen",
+            "image": "https://images.pexels.com/photos/36156698/pexels-photo-36156698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "9",
+            "name": "Salmon Sashimi",
+            "description": "Premium fresh salmon slices",
+            "price": 450,
+            "category": "Sushi",
+            "image": "https://images.pexels.com/photos/6531075/pexels-photo-6531075.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "10",
+            "name": "Takoyaki",
+            "description": "Crispy octopus balls with bonito flakes",
+            "price": 260,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/2451081/pexels-photo-2451081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Menu - Ramen",
+      "endpoint": "menu/Ramen",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "items": [
+          {
+            "id": "2",
+            "name": "Nagasaki Ramen",
+            "description": "Rich tonkotsu broth with chashu pork and soft-boiled egg",
+            "price": 420,
+            "category": "Ramen",
+            "image": "https://images.pexels.com/photos/36156698/pexels-photo-36156698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "8",
+            "name": "Miso Ramen",
+            "description": "Savory miso broth with corn, butter and chashu",
+            "price": 400,
+            "category": "Ramen",
+            "image": "https://images.pexels.com/photos/36156698/pexels-photo-36156698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Menu - Sushi",
+      "endpoint": "menu/Sushi",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "items": [
+          {
+            "id": "5",
+            "name": "Rainbow Roll",
+            "description": "California roll topped with assorted sashimi",
+            "price": 520,
+            "category": "Sushi",
+            "image": "https://images.pexels.com/photos/6531075/pexels-photo-6531075.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "9",
+            "name": "Salmon Sashimi",
+            "description": "Premium fresh salmon slices",
+            "price": 450,
+            "category": "Sushi",
+            "image": "https://images.pexels.com/photos/6531075/pexels-photo-6531075.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Menu - Mains",
+      "endpoint": "menu/Mains",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "items": [
+          {
+            "id": "3",
+            "name": "Pork Katsudon",
+            "description": "Breaded pork cutlet over rice with egg and onion",
+            "price": 380,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/5774002/pexels-photo-5774002.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "6",
+            "name": "Salmon Belly Bowl",
+            "description": "Fresh salmon belly sashimi over seasoned rice",
+            "price": 480,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/36481289/pexels-photo-36481289.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "7",
+            "name": "Donkatsu Curry Rice",
+            "description": "Japanese curry with breaded pork cutlet",
+            "price": 390,
+            "category": "Mains",
+            "image": "https://images.pexels.com/photos/5305438/pexels-photo-5305438.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Menu - Sides",
+      "endpoint": "menu/Sides",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "items": [
+          {
+            "id": "1",
+            "name": "Gyoza",
+            "description": "Pan-fried pork dumplings with crispy bottoms",
+            "price": 280,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/2451081/pexels-photo-2451081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "4",
+            "name": "Ebi Tempura",
+            "description": "Crispy battered shrimp with tentsuyu dipping sauce",
+            "price": 450,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/3345727/pexels-photo-3345727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          },
+          {
+            "id": "10",
+            "name": "Takoyaki",
+            "description": "Crispy octopus balls with bonito flakes",
+            "price": 260,
+            "category": "Sides",
+            "image": "https://images.pexels.com/photos/2451081/pexels-photo-2451081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "test_name": "Create Reservation",
+      "endpoint": "reservations",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "f362882d-cb02-42b7-80e2-e8aaefc9b065",
+        "name": "Test User",
+        "email": "test@example.com",
+        "phone": "+63 123 456 7890",
+        "date": "2026-03-27",
+        "time": "7:00 PM",
+        "party_size": 4,
+        "special_requests": "Window seat please",
+        "status": "pending",
+        "created_at": "2026-03-26T15:05:13.339363+00:00"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Reservations",
+      "endpoint": "reservations",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "f362882d-cb02-42b7-80e2-e8aaefc9b065",
+          "name": "Test User",
+          "email": "test@example.com",
+          "phone": "+63 123 456 7890",
+          "date": "2026-03-27",
+          "time": "7:00 PM",
+          "party_size": 4,
+          "special_requests": "Window seat please",
+          "status": "pending",
+          "created_at": "2026-03-26T15:05:13.339363+00:00"
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Create Order",
+      "endpoint": "orders",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "d65e8ef3-8f6d-4070-89b2-4679441644e3",
+        "name": "Test Customer",
+        "email": "customer@example.com",
+        "phone": "+63 987 654 3210",
+        "address": "123 Test Street, Manila",
+        "items": [
+          {
+            "name": "Gyoza",
+            "price": 280.0,
+            "quantity": 2
+          },
+          {
+            "name": "Nagasaki Ramen",
+            "price": 420.0,
+            "quantity": 1
+          }
+        ],
+        "order_type": "delivery",
+        "special_instructions": "Extra sauce please",
+        "total": 980.0,
+        "status": "pending",
+        "created_at": "2026-03-26T15:05:13.609563+00:00"
+      },
+      "error": null
+    },
+    {
+      "test_name": "Get Orders",
+      "endpoint": "orders",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": [
+        {
+          "id": "d65e8ef3-8f6d-4070-89b2-4679441644e3",
+          "name": "Test Customer",
+          "email": "customer@example.com",
+          "phone": "+63 987 654 3210",
+          "address": "123 Test Street, Manila",
+          "items": [
+            {
+              "name": "Gyoza",
+              "price": 280.0,
+              "quantity": 2
+            },
+            {
+              "name": "Nagasaki Ramen",
+              "price": 420.0,
+              "quantity": 1
+            }
+          ],
+          "order_type": "delivery",
+          "special_instructions": "Extra sauce please",
+          "total": 980.0,
+          "status": "pending",
+          "created_at": "2026-03-26T15:05:13.609563+00:00"
+        }
+      ],
+      "error": null
+    },
+    {
+      "test_name": "Create Contact",
+      "endpoint": "contact",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "446adf1d-f47c-496f-aea4-c62947fa139a",
+        "name": "Test Contact",
+        "email": "contact@example.com",
+        "message": "This is a test contact message",
+        "created_at": "2026-03-26T15:05:13.899586+00:00"
+      },
+      "error": null
+    }
+  ]
+}
