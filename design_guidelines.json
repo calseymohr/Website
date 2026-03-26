@@ -1,0 +1,150 @@
+{
+  "theme": "light",
+  "archetype": "1_organic_earthy_high_contrast",
+  "design_philosophy": "A clean, minimalist Japanese aesthetic ('Wabi-Sabi' meets modern high-contrast design). Focuses on elegant typography, breathable negative space, and a striking black/white/red color palette. The goal is an upscale, authentic BGC dining experience that feels both traditional and contemporary.",
+  "colors": {
+    "primary": "#E63946",
+    "primary_hover": "#D62828",
+    "background": "#F9F9F8",
+    "surface": "#FFFFFF",
+    "text_main": "#0F0F0F",
+    "text_muted": "#666666",
+    "border": "#E5E5E5",
+    "accent_dark": "#1A1A1A"
+  },
+  "typography": {
+    "font_heading": "Cormorant Garamond, serif",
+    "font_body": "Outfit, sans-serif",
+    "h1": "text-5xl sm:text-6xl tracking-tight font-heading font-medium text-text_main",
+    "h2": "text-3xl sm:text-4xl tracking-tight font-heading font-medium text-text_main",
+    "h3": "text-2xl font-heading font-medium text-text_main",
+    "body": "text-base font-body text-text_muted leading-relaxed",
+    "label": "text-sm uppercase tracking-[0.2em] font-body text-text_muted",
+    "button": "text-sm font-body font-medium tracking-wide"
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "section_padding": "py-24 md:py-32",
+    "bento_grid_marketing": "grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12",
+    "bento_grid_dense": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "rule_of_thumb": "Generous spacing. Overlap elements slightly to break symmetrical grids. Use p-8 inside bordered containers."
+  },
+  "surfaces_and_borders": {
+    "cards": "bg-surface border border-border shadow-sm hover:shadow-md transition-all duration-300",
+    "glass_header": "backdrop-blur-xl bg-white/70 border-b border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.04)]",
+    "radius": "rounded-none md:rounded-sm",
+    "image_overlay": "bg-black/40"
+  },
+  "sections_breakdown": {
+    "header": {
+      "style": "sticky top-0 z-50 glass_header",
+      "elements": "Logo (Cormorant Garamond, text-2xl), Desktop Links, CTA Button (Primary Red), Mobile Menu Hamburger"
+    },
+    "hero": {
+      "layout": "Full viewport height (min-h-[80vh] or min-h-screen) with absolute background image",
+      "image": "hero_interior",
+      "overlay": "bg-black/50 to ensure text contrast",
+      "typography_override": "h1 and body text must be pure white (#FFFFFF)",
+      "badge": "4.7 Rating badge - glassmorphism pill shape (backdrop-blur-md bg-white/10 border border-white/20 text-white)",
+      "ctas": "Primary: Solid Red, Secondary: Outline White"
+    },
+    "about": {
+      "layout": "Asymmetric Tetris grid (Mode A). Text spanning 5 cols, Image spanning 7 cols.",
+      "background_texture": "wabi_sabi_bg (subtle opacity behind text)",
+      "content": "Story, authentic dishes, cozy ambiance, friendly staff."
+    },
+    "menu": {
+      "layout": "Tabs for categories (All, Ramen, Sushi, Mains, Sides), then a dense grid (Mode B) for items.",
+      "item_card": "Image top (h-48 object-cover), solid white background, 1px border. Minimalist typography for title and price."
+    },
+    "social_proof": {
+      "layout": "Centered, high typographic tension. Massive text '4.7' rating. Quotes in italic Cormorant Garamond."
+    },
+    "services": {
+      "layout": "4-column grid. Minimal icons.",
+      "items": "Dine-in, Takeout, Delivery, Group Dining"
+    },
+    "forms_and_cta": {
+      "layout": "Two bento boxes side by side. Left: Reservation Form. Right: Internal Order Form.",
+      "ui": "Shadcn UI for inputs/select/date. Overridden with square corners (rounded-none) and red focus rings."
+    },
+    "footer": {
+      "layout": "Dark background (accent_dark #1A1A1A), white text. Large brand logo, address, hours (Open until 3 AM), social links."
+    }
+  },
+  "interactions_and_motion": {
+    "hover_state": "Slight lift (-translate-y-1) for menu cards. Buttons: bg-primary hover:bg-primary_hover text-white transition-colors duration-200.",
+    "scroll": "Smooth scrolling (Lenis style momentum). Fade-in staggered on scroll for grid items.",
+    "focus": "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+  },
+  "media": {
+    "hero_interior": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/3503bb4d-1411-40ad-acc3-1abd1f240a0c/images/987ad49a5263245c6c46ead8bd88717e465d50f5ad5d1bedf29e55da567c1ec1.png",
+      "description": "Wide-angle minimal Japanese restaurant interior",
+      "usage": "Hero section background"
+    },
+    "hero_ramen": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/3503bb4d-1411-40ad-acc3-1abd1f240a0c/images/6f686b3c9c14064441413af94148e9561dcdb546662561f3cfe3add0d0dd560a.png",
+      "description": "Close-up of Nagasaki ramen",
+      "usage": "About section or hero alternative"
+    },
+    "wabi_sabi_bg": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/3503bb4d-1411-40ad-acc3-1abd1f240a0c/images/0df908ee62179058ad1a36fbe345c49f1f8e8a6f1bf8cfd3445c242b50798769.png",
+      "description": "Minimalist Japanese ink wash texture",
+      "usage": "Background texture for sections like About or CTA"
+    },
+    "menu_gyoza": {
+      "url": "https://images.pexels.com/photos/2451081/pexels-photo-2451081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Gyoza and sushi spread",
+      "usage": "Menu item image"
+    },
+    "menu_ramen": {
+      "url": "https://images.pexels.com/photos/36156698/pexels-photo-36156698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Ramen bowl",
+      "usage": "Menu item image"
+    },
+    "menu_katsudon": {
+      "url": "https://images.pexels.com/photos/5774002/pexels-photo-5774002.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Pork Katsudon",
+      "usage": "Menu item image"
+    },
+    "menu_tempura": {
+      "url": "https://images.pexels.com/photos/3345727/pexels-photo-3345727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Ebi Tempura",
+      "usage": "Menu item image"
+    },
+    "menu_rainbow_roll": {
+      "url": "https://images.pexels.com/photos/6531075/pexels-photo-6531075.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Sushi Roll",
+      "usage": "Menu item image"
+    },
+    "menu_salmon_bowl": {
+      "url": "https://images.pexels.com/photos/36481289/pexels-photo-36481289.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Salmon Sashimi Bowl",
+      "usage": "Menu item image"
+    },
+    "menu_curry_rice": {
+      "url": "https://images.pexels.com/photos/5305438/pexels-photo-5305438.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Donkatsu Curry Rice",
+      "usage": "Menu item image"
+    },
+    "gallery_1": {
+      "url": "https://images.unsplash.com/photo-1743440164721-a3002bdca43b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJlc3RhdXJhbnQlMjBpbnRlcmlvciUyMG1vZGVybiUyMG1pbmltYWx8ZW58MHx8fHwxNzc0NTM2OTQ4fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Cozy restaurant interior with wooden furniture",
+      "usage": "Gallery grid image"
+    }
+  },
+  "dependencies": {
+    "icons": "lucide-react (preferred) or @phosphor-icons/react",
+    "components": "shadcn/ui (button, input, textarea, select, dialog, tabs, form)"
+  },
+  "instructions_to_main_agent": [
+    "Install and use 'Cormorant Garamond' for headings and 'Outfit' for body typography via Google Fonts.",
+    "Implement the 'hero_interior' image in the Hero section with a strict absolute positioning and 'bg-black/50' overlay for text contrast.",
+    "Use a glassmorphism effect (backdrop-blur-xl) for the sticky navigation bar.",
+    "For the interactive Menu, implement Shadcn 'Tabs' for categories, rendering the specific images provided in the media object.",
+    "Ensure all buttons use the 'primary' red color with hover transitions.",
+    "Add 'data-testid' to all interactive elements, especially form inputs, CTAs, menu filters, and social links.",
+    "Strictly adhere to the fluid spacing guidelines: use generous padding (e.g., py-24 to py-32) between sections."
+  ]
+}
