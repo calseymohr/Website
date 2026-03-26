@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Minus, Plus, ShoppingBag, CheckCircle, CreditCard, Loader2 } from 'lucide-react';
+import { X, Minus, Plus, ShoppingBag, CheckCircle, CreditCard, Loader2, Wallet } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
@@ -13,7 +13,7 @@ import { toast } from 'sonner';
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
-  const [step, setStep] = useState('cart'); // 'cart', 'checkout', 'payment', 'success'
+  const [step, setStep] = useState('cart'); // 'cart', 'checkout', 'payment', 'ewallet', 'success'
   const [orderType, setOrderType] = useState('delivery');
   const [formData, setFormData] = useState({
     name: '',
@@ -25,6 +25,7 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderId, setOrderId] = useState(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(null);
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
@@ -91,8 +92,33 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
     clearCart();
   };
 
+  const handleEWalletPayment = (method) => {
+    setSelectedPaymentMethod(method);
+    setStep('ewallet');
+  };
+
+  const handleEWalletConfirm = async () => {
+    try {
+      // Update order with payment method
+      await axios.put(`${API}/orders/${orderId}/payment-method`, {
+        payment_method: selectedPaymentMethod,
+        payment_status: 'pending_verification'
+      });
+      setStep('success');
+      toast.success('Order confirmed! We\'ll verify your payment shortly.');
+      clearCart();
+    } catch (error) {
+      // Even if API fails, show success (order already created)
+      setStep('success');
+      toast.success('Order confirmed! Send payment screenshot to WhatsApp.');
+      clearCart();
+    }
+  };
+
   const resetAndClose = () => {
     setStep('cart');
+    setSelectedPaymentMethod(null);
+    setOrderId(null);
     setFormData({
       name: '',
       email: '',
@@ -338,57 +364,216 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
 
             {/* Payment Selection View */}
             {step === 'payment' && (
-              <div className="text-center py-6" data-testid="payment-selection">
-                <CreditCard className="w-16 h-16 text-[#E63946] mx-auto mb-4" />
-                <h3 className="font-heading text-2xl font-medium text-[#0F0F0F] mb-2">
-                  Choose Payment Method
-                </h3>
-                <p className="text-[#666666] mb-6">
-                  How would you like to pay for your order?
-                </p>
+              <div className="py-4" data-testid="payment-selection">
+                <div className="text-center mb-6">
+                  <CreditCard className="w-12 h-12 text-[#E63946] mx-auto mb-3" />
+                  <h3 className="font-heading text-xl font-medium text-[#0F0F0F] mb-1">
+                    Choose Payment Method
+                  </h3>
+                  <p className="text-sm text-[#666666]">
+                    Total: <span className="font-medium text-[#E63946]">₱{subtotal.toLocaleString()}</span>
+                  </p>
+                </div>
 
                 <div className="space-y-3">
+                  {/* Card Payment */}
                   <Button
                     onClick={handlePayOnline}
                     disabled={isProcessingPayment}
                     data-testid="pay-online-btn"
-                    className="w-full bg-[#E63946] hover:bg-[#D62828] text-white py-6"
+                    className="w-full bg-[#E63946] hover:bg-[#D62828] text-white py-5 justify-start px-4"
                   >
                     {isProcessingPayment ? (
                       <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        <Loader2 className="w-5 h-5 mr-3 animate-spin" />
                         Processing...
                       </>
                     ) : (
                       <>
-                        <CreditCard className="w-4 h-4 mr-2" />
-                        Pay Online (Card)
+                        <CreditCard className="w-5 h-5 mr-3" />
+                        <span className="flex-1 text-left">Credit/Debit Card</span>
+                        <span className="text-xs opacity-75">Visa, Mastercard</span>
                       </>
                     )}
                   </Button>
 
+                  {/* GCash */}
+                  <Button
+                    onClick={() => handleEWalletPayment('gcash')}
+                    disabled={isProcessingPayment}
+                    data-testid="pay-gcash-btn"
+                    variant="outline"
+                    className="w-full border-[#007DFE] text-[#007DFE] hover:bg-[#007DFE] hover:text-white py-5 justify-start px-4"
+                  >
+                    <div className="w-5 h-5 mr-3 bg-[#007DFE] rounded flex items-center justify-center text-white text-xs font-bold">G</div>
+                    <span className="flex-1 text-left">GCash</span>
+                    <span className="text-xs opacity-75">E-Wallet</span>
+                  </Button>
+
+                  {/* Maya */}
+                  <Button
+                    onClick={() => handleEWalletPayment('maya')}
+                    disabled={isProcessingPayment}
+                    data-testid="pay-maya-btn"
+                    variant="outline"
+                    className="w-full border-[#00D66C] text-[#00D66C] hover:bg-[#00D66C] hover:text-white py-5 justify-start px-4"
+                  >
+                    <div className="w-5 h-5 mr-3 bg-[#00D66C] rounded flex items-center justify-center text-white text-xs font-bold">M</div>
+                    <span className="flex-1 text-left">Maya</span>
+                    <span className="text-xs opacity-75">E-Wallet</span>
+                  </Button>
+
+                  {/* InstaPay */}
+                  <Button
+                    onClick={() => handleEWalletPayment('instapay')}
+                    disabled={isProcessingPayment}
+                    data-testid="pay-instapay-btn"
+                    variant="outline"
+                    className="w-full border-[#FF6B00] text-[#FF6B00] hover:bg-[#FF6B00] hover:text-white py-5 justify-start px-4"
+                  >
+                    <div className="w-5 h-5 mr-3 bg-[#FF6B00] rounded flex items-center justify-center text-white text-xs font-bold">I</div>
+                    <span className="flex-1 text-left">InstaPay</span>
+                    <span className="text-xs opacity-75">Bank Transfer</span>
+                  </Button>
+
+                  <div className="relative py-2">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-[#E5E5E5]"></div>
+                    </div>
+                    <div className="relative flex justify-center text-xs">
+                      <span className="bg-white px-2 text-[#666666]">or</span>
+                    </div>
+                  </div>
+
+                  {/* Pay on Delivery */}
                   <Button
                     onClick={handlePayOnDelivery}
                     disabled={isProcessingPayment}
                     variant="outline"
                     data-testid="pay-on-delivery-btn"
-                    className="w-full border-[#E5E5E5] text-[#0F0F0F] py-6"
+                    className="w-full border-[#E5E5E5] text-[#666666] py-5 justify-start px-4"
                   >
-                    Pay on {orderType === 'delivery' ? 'Delivery' : 'Pickup'} (Cash)
+                    <Wallet className="w-5 h-5 mr-3" />
+                    <span className="flex-1 text-left">Pay on {orderType === 'delivery' ? 'Delivery' : 'Pickup'}</span>
+                    <span className="text-xs opacity-75">Cash</span>
                   </Button>
 
                   <Button
                     onClick={() => setStep('checkout')}
                     variant="ghost"
-                    className="w-full text-[#666666]"
+                    className="w-full text-[#666666] text-sm"
                   >
                     ← Back to Details
                   </Button>
                 </div>
+              </div>
+            )}
 
-                <p className="text-xs text-[#666666] mt-6">
-                  Secure payment powered by Stripe
-                </p>
+            {/* E-Wallet Payment Instructions */}
+            {step === 'ewallet' && (
+              <div className="py-4" data-testid="ewallet-payment">
+                <div className="text-center mb-6">
+                  {selectedPaymentMethod === 'gcash' && (
+                    <div className="w-16 h-16 bg-[#007DFE] rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="text-white text-2xl font-bold">G</span>
+                    </div>
+                  )}
+                  {selectedPaymentMethod === 'maya' && (
+                    <div className="w-16 h-16 bg-[#00D66C] rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="text-white text-2xl font-bold">M</span>
+                    </div>
+                  )}
+                  {selectedPaymentMethod === 'instapay' && (
+                    <div className="w-16 h-16 bg-[#FF6B00] rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="text-white text-2xl font-bold">I</span>
+                    </div>
+                  )}
+                  <h3 className="font-heading text-xl font-medium text-[#0F0F0F] mb-1">
+                    {selectedPaymentMethod === 'gcash' && 'Pay with GCash'}
+                    {selectedPaymentMethod === 'maya' && 'Pay with Maya'}
+                    {selectedPaymentMethod === 'instapay' && 'Pay with InstaPay'}
+                  </h3>
+                </div>
+
+                <div className="bg-[#F9F9F8] border border-[#E5E5E5] p-4 mb-4">
+                  <div className="text-center mb-4">
+                    <p className="text-sm text-[#666666] mb-2">Amount to Pay</p>
+                    <p className="text-3xl font-heading font-medium text-[#E63946]">₱{subtotal.toLocaleString()}</p>
+                  </div>
+                  
+                  <div className="border-t border-[#E5E5E5] pt-4 space-y-3">
+                    {selectedPaymentMethod === 'gcash' && (
+                      <>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-[#666666]">GCash Number:</span>
+                          <span className="font-medium text-[#0F0F0F]">0954 157 7355</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-[#666666]">Account Name:</span>
+                          <span className="font-medium text-[#0F0F0F]">UMIMATSU RESTAURANT</span>
+                        </div>
+                      </>
+                    )}
+                    {selectedPaymentMethod === 'maya' && (
+                      <>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-[#666666]">Maya Number:</span>
+                          <span className="font-medium text-[#0F0F0F]">0954 157 7355</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-[#666666]">Account Name:</span>
+                          <span className="font-medium text-[#0F0F0F]">UMIMATSU RESTAURANT</span>
+                        </div>
+                      </>
+                    )}
+                    {selectedPaymentMethod === 'instapay' && (
+                      <>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-[#666666]">Bank:</span>
+                          <span className="font-medium text-[#0F0F0F]">BDO</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-[#666666]">Account Number:</span>
+                          <span className="font-medium text-[#0F0F0F]">0012 3456 7890</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-[#666666]">Account Name:</span>
+                          <span className="font-medium text-[#0F0F0F]">UMIMATSU RESTAURANT INC</span>
+                        </div>
+                      </>
+                    )}
+                    <div className="flex justify-between text-sm">
+                      <span className="text-[#666666]">Reference:</span>
+                      <span className="font-medium text-[#0F0F0F]">Order #{orderId?.slice(0, 8).toUpperCase()}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-yellow-50 border border-yellow-200 p-3 mb-4 text-sm">
+                  <p className="text-yellow-800">
+                    <strong>Important:</strong> Please include your Order # as the payment reference. 
+                    Send a screenshot of your payment to our WhatsApp for faster verification.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <Button
+                    onClick={handleEWalletConfirm}
+                    data-testid="confirm-ewallet-btn"
+                    className="w-full bg-[#E63946] hover:bg-[#D62828] text-white py-5"
+                  >
+                    <CheckCircle className="w-5 h-5 mr-2" />
+                    I've Completed Payment
+                  </Button>
+                  
+                  <Button
+                    onClick={() => setStep('payment')}
+                    variant="ghost"
+                    className="w-full text-[#666666] text-sm"
+                  >
+                    ← Choose Different Payment
+                  </Button>
+                </div>
               </div>
             )}
 

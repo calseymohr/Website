@@ -405,7 +405,14 @@ const AdminDashboard = () => {
                           </td>
                           <td className="p-3 text-sm capitalize">{order.order_type}</td>
                           <td className="p-3 text-sm font-medium">₱{order.total?.toLocaleString()}</td>
-                          <td className="p-3">{getPaymentBadge(order.payment_status)}</td>
+                          <td className="p-3">
+                            <div className="flex flex-col gap-1">
+                              {getPaymentBadge(order.payment_status)}
+                              {order.payment_method && (
+                                <span className="text-xs text-[#666666] capitalize">{order.payment_method}</span>
+                              )}
+                            </div>
+                          </td>
                           <td className="p-3">{getStatusBadge(order.status)}</td>
                           <td className="p-3">
                             <Select

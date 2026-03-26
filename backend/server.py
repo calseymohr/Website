@@ -118,6 +118,10 @@ class AdminLogin(BaseModel):
 class UpdateStatus(BaseModel):
     status: str
 
+class UpdatePaymentMethod(BaseModel):
+    payment_method: str
+    payment_status: Optional[str] = None
+
 # Menu data (static)
 MENU_ITEMS = [
     {"id": "1", "name": "Gyoza", "description": "Pan-fried pork dumplings with crispy bottoms", "price": 280, "category": "Sides", "image": "https://images.pexels.com/photos/2451081/pexels-photo-2451081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"},
@@ -309,6 +313,20 @@ async def create_order(order: OrderCreate):
 async def get_orders():
     orders = await db.orders.find({}, {"_id": 0}).to_list(100)
     return orders
+
+@api_router.put("/orders/{order_id}/payment-method")
+async def update_order_payment_method(order_id: str, payment_update: UpdatePaymentMethod):
+    update_data = {"payment_method": payment_update.payment_method}
+    if payment_update.payment_status:
+        update_data["payment_status"] = payment_update.payment_status
+    
+    result = await db.orders.update_one(
+        {"id": order_id},
+        {"$set": update_data}
+    )
+    if result.modified_count == 0:
+        raise HTTPException(status_code=404, detail="Order not found")
+    return {"success": True, "message": "Payment method updated"}
 
 @api_router.post("/contact", response_model=Contact)
 async def create_contact(contact: ContactCreate):
