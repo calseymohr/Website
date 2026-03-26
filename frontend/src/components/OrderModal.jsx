@@ -5,7 +5,7 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { ScrollArea } from './ui/scroll-area';
 import axios from 'axios';
 import { toast } from 'sonner';
@@ -82,6 +82,11 @@ const OrderModal = ({ isOpen, onClose, cart, updateCart, clearCart }) => {
             {step === 'checkout' && 'Checkout'}
             {step === 'success' && 'Order Confirmed'}
           </DialogTitle>
+          <DialogDescription className="sr-only">
+            {step === 'cart' && 'Review your order items and proceed to checkout'}
+            {step === 'checkout' && 'Enter your delivery details to complete your order'}
+            {step === 'success' && 'Your order has been successfully placed'}
+          </DialogDescription>
         </DialogHeader>
 
         <ScrollArea className="max-h-[calc(90vh-120px)]">
